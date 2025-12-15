@@ -1,0 +1,192 @@
+<html>
+  <head>
+    <title>ContactHub - Smart Contact Manager</title>
+
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid container-xl">
+        <a class="navbar-brand d-flex align-items-center">
+          <div class="bg-violet w-fit h-fit p-3 rounded-3 text-white">
+            <i class="fa-solid fa-address-book"></i>
+          </div>
+          <div class="ms-2">
+            <p class="fw-bold my-0 fs-4">
+              Contact<span class="text-light-violet">Hub</span>
+            </p>
+            <p class="fw-medium my-0 text-dark-emphasis small-font">
+              Smart Contact Manager
+            </p>
+          </div>
+        </a>
+        <span class="navbar-text d-flex align-items-center">
+          <button
+            id="addBtn"
+            class="btn rounded-3 bg-violet text-white me-3 fw-medium"
+            type="button"
+            onclick="addContact()"
+          >
+            <i class="fa-solid fa-plus"></i> Add Contact
+          </button>
+          <div class="div-hover p-2 me-3 rounded-2 d-none d-md-block">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+          <div class="div-hover p-2 me-3 rounded-2 d-none d-md-block">
+            <i class="fa-solid fa-gear"></i>
+          </div>
+          <img src="avatar-4.jpg" alt="profile-img" class="rounded-3" />
+        </span>
+      </div>
+    </nav>
+
+    <main
+      class="position-relative pt-3 bg-body-secondary bg-opacity-50 min-vh-100"
+    >
+      <div id="mainContainer" class="container-fluid container-xl">
+        <div id="main-1" class="col-12"></div>
+
+        <div
+          id="main-2"
+          class="d-flex flex-column flex-xxl-row justify-content-between mt-3"
+        >
+          <div id="main-2-left" class="w-74"></div>
+          <div id="main-2-right" class="w-25"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="overlay" onclick="closeAdd()"></div>
+    <div
+      id="add"
+      class="col-11 col-sm-8 col-md-7 col-lg-6 col-xl-5 col-xxl-4 position-fixed bg-white p-3 d-none overflow-scroll rounded-4 overflow-y-auto"
+    >
+      <div class="d-flex justify-content-between align-items-center">
+        <h2 class="fs-4">Add New Contact</h2>
+        <button
+          type="button"
+          class="btn border-0"
+          id="closeBtn"
+          onclick="closeAdd()"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <hr class="mt-1" />
+      <div
+        class="bg-primary circle-rounded m-auto w-fit p-4 mb-2 text-white fs-3"
+      >
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <div
+        class="text-center bg-dark-subtle w-fit m-auto p-1 rounded-1 mb-3 text-dark-emphasis"
+      >
+        <i class="fa-solid fa-camera"></i> Change Photo
+      </div>
+      <form>
+        <label for="fullName" class="form-label">Full Name</label>
+        <input
+          type="text"
+          placeholder="Enter full name"
+          name="fullName"
+          id="fullNameInput"
+          class="py-2 mb-2 form-control"
+        />
+        <p class="alert alert-danger py-1 d-none">Enter a valid full name</p>
+        <label for="phoneNumber" class="form-label">Phone Number</label>
+        <input
+          type="number"
+          placeholder="e.g.,01012345678"
+          name="phoneNumber"
+          id="phoneNumberInput"
+          class="py-2 mb-2 form-control"
+        />
+        <p class="alert alert-danger py-1 d-none">Enter a valid phone number</p>
+        <label for="emailAddress" class="form-label d-block"
+          >Email Address</label
+        >
+        <input
+          type="email"
+          placeholder="name@example.com"
+          name="emailAddress"
+          id="emailAddressInput"
+          class="py-2 mb-2 form-control"
+        />
+        <p class="alert alert-danger py-1 d-none">
+          Enter a valid email address
+        </p>
+        <label for="address" class="form-label">Address</label>
+        <input
+          type="text"
+          placeholder="Enter address"
+          name="address"
+          id="addressInput"
+          class="py-2 mb-2 form-control"
+        />
+        <p class="alert alert-danger py-1 d-none">Enter a valid address</p>
+        <label for="group" class="form-label">Group</label>
+        <select name="group" id="groupInput" class="py-2 mb-2 form-control">
+          <option value="Select a group">Select a group</option>
+          <option value="Family">Family</option>
+          <option value="Friends">Friends</option>
+          <option value="Work">Work</option>
+          <option value="School">School</option>
+          <option value="Other">Other</option>
+        </select>
+        <label for="notes" class="form-label">Notes</label>
+        <textarea
+          name="notes"
+          id="notesInput"
+          class="mb-2 text-dark-emphasis form-control"
+        >
+        Add notes about this contact
+        </textarea>
+        <input
+          type="checkbox"
+          name="favorite"
+          id="favoriteInput"
+          class="form-check-input"
+        /><i class="fa-solid fa-star text-warning mx-1"></i>
+        Favorite
+        <input
+          type="checkbox"
+          name="emergency"
+          id="emergencyInput"
+          class="ms-2 form-check-input"
+        /><i class="fa-solid fa-heart-pulse text-danger mx-1"></i>
+        Emergency
+        <div class="d-flex justify-content-between mt-3">
+          <button
+            class="btn bg-dark-subtle w-49"
+            onclick="closeAdd()"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            id="saveBtn"
+            type="button"
+            onclick="saveContact()"
+            class="btn bg-violet text-white d-inline-block w-49"
+          >
+            <i class="fa-solid fa-check"></i> Save Contact
+          </button>
+          <button
+            id="updateBtn"
+            onclick="saveUpdate()"
+            type="button"
+            class="btn bg-violet text-white d-inline-block w-49 d-none"
+          >
+            <i class="fa-solid fa-check"></i> Save Contact
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
